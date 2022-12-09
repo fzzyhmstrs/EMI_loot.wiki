@@ -15,6 +15,8 @@ Entity fixers are client-sided, so they go in your resource pack, or the assets 
 
 `./assets/<your_mod_id>/entity_fixers/<your_file_name>.json`
 
+The mod_id and file_name do not matter in this case.
+
 ### Format
 
 The entity fixers uses the following json tags to define it's functionality:
