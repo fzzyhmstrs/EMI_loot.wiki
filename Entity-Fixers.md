@@ -31,7 +31,7 @@ The entity fixers uses the following json tags to define it's functionality:
 
 ### Example
 Below is an example entity fixer file. This file moves the cod upwards 17 pixels, and rotates it -90 degrees about it's spinal axis (flipping it from lying on its side to upright); and moves the chicken up 6 pixels and scales it up 25%; and moves the squid up 14 pixels.
-```
+```java
 {
   "minecraft:cod": {
     "offset": -17,
@@ -49,7 +49,7 @@ Below is an example entity fixer file. This file moves the cod upwards 17 pixels
 
 ### Extreme Example
 The below file would move the chungus mob down 20 pixels, scale it up 10x, flip it over, turn it around, and pitch it straight up/down.
-```
+```java
 {
   "big_boyos:chungus": {
     "offset": 20,
