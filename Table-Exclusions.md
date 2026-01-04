@@ -5,13 +5,30 @@ Place your exclusion file in a datapack or in the data folder of your mod, in th
 
 Creating the exclusions is very easy; there is only one json array that the file cares about, the `exclusions` array. Populate this array with the identifiers of the tables you want to skip. Loot table identifiers are typically `namespace:subfolder/file_name`, where `subfolder` is the subfolder within the `loot_drops` folder (blocks, chests, etc). Here's EMI Loot's included file:
 
-```
+```json
 {
   "exclusions": [
     "minecraft:gameplay/fishing",
     "netherdepthsupgrade:gameplay/failed_fishing",
     "netherdepthsupgrade:gameplay/lava_fishing",
     "netherdepthsupgrade:gameplay/nether_fishing"
+  ]
+}
+```
+
+### `TableCheckers`
+As of EMI Loot 0.7.9, tables can also be excluded using [TableChecker](https://github.com/fzzyhmstrs/EMI_loot/wiki/Direct-Drops#format) objects. These objects can be added to the "exclusions" list just like id strings.
+
+```json
+{
+  "exclusions": [
+    "minecraft:gameplay/fishing",
+    "netherdepthsupgrade:gameplay/failed_fishing",
+    "netherdepthsupgrade:gameplay/lava_fishing",
+    "netherdepthsupgrade:gameplay/nether_fishing",
+    { //<- here is the new table cheker object. Now the above 4 tables and every chest table will be excluded (maybe don't do this lol)
+      "type": "minecraft:chest"
+    }
   ]
 }
 ```
