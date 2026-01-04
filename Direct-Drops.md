@@ -19,6 +19,23 @@ In this case, the mod_id, table_type, and table_name all matter. These need to m
 * table_type must be one of the types used by Minecrafts loot system, currently only `blocks`, and `entities` is supported.
 * table_name must match to the block/entity being spoofed. A squid will lead to a table name of `squid.json`. Check in-game with the /summon command if you need to figure out a mobs exact id, or turn on advanced tooltips to see a blocks id.
 
+### `TableChecker`
+As of EMI Loot 0.7.9, direct drops are applied to loot tables using a data format called `TableChecker`. If you don't add one, the rules from above apply and a exact id match checker will be implicitly added to the direct drop table. Otherwise, it will be checked against tables based on the inputs of your checker.
+
+Apply the table checker as a new entry in the direct drops json with the key `"match_tables"`. See an example of this in the example table below.
+
+#### Format
+```json
+{ 
+  "type": "minecraft:chest", //<- match to a loot contet type
+  "regex": "minecraft:", //<- regex match, here any table that uses a minecraft namespace
+  "ids": [ //<- a list of ids to match to, rather than needing to copy the table and name it to each id
+    "my_mod:blocks/blah",
+    "my_mod:blocks/blah2"
+  ]
+}
+```
+
 ### Custom Functions and Conditions
 EMI Loot adds support for several [Lootify](https://modrinth.com/mod/lootify) custom loot functions and conditions, for simpler and more nuanced table description.
 |ID|Type|Description|In-Game Example|
@@ -37,8 +54,11 @@ The following loot table example adds the hardcoded drops of the wither into EMI
 
 This table is defined in the path `./data/minecraft/direct_drops/entities/wither.json`; you can find it in the EMI Loot files if you open the .jar file.
 
-```java
+```json
 {
+  "match_tables": { //<- here is the new match_tables object. This example table will be applied to all chest loot tables
+    "type": "minecraft:chest"
+  },
   "type": "minecraft:entity",
   "pools": [
     {
